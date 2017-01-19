@@ -1,2 +1,13 @@
 This page contains an overview of the components that are part of SnabbWall with links to their source files, explaining how they fit together. The target audience are people interesting in hacking on the code, or wanting to have a bird's eye view on the technical details of the project without getting into too much details.
 
+## Components
+
+- `ljndpi` (source: [lib/ljndpi](https://github.com/aperezdc/snabb/tree/snabbwall/lib/ljndpi)) is a binding to the [nDPI](http://www.ntop.org/products/deep-packet-inspection/ndpi/). It lives in [its own repository](/aperezdc/ljndpi) and gets imported into the Snabb tree using [git subtree](https://help.github.com/articles/about-git-subtree-merges/).
+
+- Scanner (`apps.wall.scanner.Scanner`, source: [src/apps/wall/scanner.lua](https://github.com/aperezdc/snabb/blob/snabbwall/src/apps/wall/scanner.lua)): Class which implements the bulk of flow identification, and tries to be generic, delegating the final step of analyzing packet payloads to subclases.
+
+   - `apps.wall.scanner.ndpi.NdpiScanner` (source: [src/apps/wall/scanner/ndpi.lua](https://github.com/aperezdc/snabb/blob/snabbwall/src/apps/wall/scanner/ndpi.lua)): This is an implementation of `Scanner` which uses nDPI (via `ljdnpi`).
+
+   - No other `Scanner` implementations exist at the moment, though there is nothing that would prevent having more implementations using different backends. :warning:There might be some code lying around which implicitly relies on the behaviour of nDPI:warning:
+
+- Traffic analyzer (`apps.wall.L7Spy`, source: [src/apps/wall/l7spy.lua](https://github.com/aperezdc/snabb/blob/snabbwall/src/apps/wall/l7spy.lua)): Snabb application which analyzes traffic using a scanner.
