@@ -31,9 +31,7 @@ This page contains an overview of the components that are part of SnabbWall with
 - Analyzing the contents of packets to determine which application they belong to.
 - Keeping state of identified flows and the detected application for them.
 
-The class is not meant to be instantiated, but as a basis for concrete implementations (like `NdpiScanner`). It provides functionality useful to implement scanners:
-
-- TODO
+The class is not meant to be instantiated, but as a basis for concrete implementations (like `NdpiScanner`). It provides the `:extract_packet_info(packet)` which can be used to extract fields from the headers of an IPv4 or IPv6 packet typically used to aggregate multiple packets in the same flow (addresses, VLAN tags, etc), and the offset where to find the payload. This is very useful for scanners like `NdpiScanner` which do not implement their own flow classification.
 
 The following methods *must* be implemented by subclasses:
 
