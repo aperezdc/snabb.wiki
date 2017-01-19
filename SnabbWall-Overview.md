@@ -8,7 +8,7 @@ This page contains an overview of the components that are part of SnabbWall with
 
    - `apps.wall.scanner.ndpi.NdpiScanner` (source: [src/apps/wall/scanner/ndpi.lua](https://github.com/aperezdc/snabb/blob/snabbwall/src/apps/wall/scanner/ndpi.lua)): This is an implementation of `Scanner` which uses nDPI (via `ljdnpi`).
 
-   - No other `Scanner` implementations exist at the moment, though there is nothing that would prevent having more implementations using different backends. :warning:There might be some code lying around which implicitly relies on the behaviour of nDPI:warning:
+   - No other `Scanner` implementations exist at the moment, though there is nothing that would prevent having more implementations using different backends. (:warning:There might be some code lying around which implicitly relies on the behaviour of nDPI:warning:)
 
     - `Scanner` instances can be shared by different applications. This allows e.g. to use one with a `L7Spy` for analyzing traffic, and using the very same scanner for matching L7 protocol info in a firewall application.
 
@@ -19,3 +19,5 @@ This page contains an overview of the components that are part of SnabbWall with
 - Utilities (`apps.wall.util`, source: [src/apps/wall/util.lua](https://github.com/aperezdc/snabb/blob/snabbwall/src/apps/wall/util.lua)): Utility code used by different the different components.
 
 ## CLI Tools
+
+- `snabb wall spy` (source: [src/program/wall/spy](https://github.com/aperezdc/snabb/tree/snabbwall/src/program/wall/spy)): Runs the L7 analyzer on a PCAP capture, or on live traffic (from raw sockets, and Intel 10G NIC, or an Intel 1G NIC), reporting the found traffic flows and the guessed applications for them. It's also used by the many of the unit tests (source: [src/program/wall/tests](https://github.com/aperezdc/snabb/blob/snabbwall/src/program/wall/tests/)).
