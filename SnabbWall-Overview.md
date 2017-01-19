@@ -10,17 +10,12 @@ This page contains an overview of the components that are part of SnabbWall with
 
    - No other `Scanner` implementations exist at the moment, though there is nothing that would prevent having more implementations using different backends. :warning:There might be some code lying around which implicitly relies on the behaviour of nDPI:warning:
 
+    - `Scanner` instances can be shared by different applications. This allows e.g. to use one with a `L7Spy` for analyzing traffic, and using the very same scanner for matching L7 protocol info in a firewall application.
+
 - Traffic analyzer (`apps.wall.L7Spy`, source: [src/apps/wall/l7spy.lua](https://github.com/aperezdc/snabb/blob/snabbwall/src/apps/wall/l7spy.lua)): Snabb application which analyzes traffic using a scanner.
 
 - Firewall (`apps.wall.L7Fw`, source: :question:): TBD.
 
 - Utilities (`apps.wall.util`, source: [src/apps/wall/util.lua](https://github.com/aperezdc/snabb/blob/snabbwall/src/apps/wall/util.lua)): Utility code used by different the different components.
-
-  - `ipv4_addr_cmp()` and `ipv6_addr_cmp()` compare IPv4 and IPv6 addresses respectively, using byte-by-byte comparisons (LuaJIT optimizes this just fine).
-
-  - `rd16(pointer)` and `rd32(pointer)` read 16 and 32-bit values respectively from a FFI memory region. No endianness conversions are done. 
-
-  - `SouthAndNorth`: Utility base Snabb application which implements a half-duplex (`south` → `north`, `north` → `south`) or full-duplex (`south` ⟷ `north`) passthrough of packets, optionally allowing subclasses to provide methods `:on_southbound_packet(packet)` and/or `:on_northbound_packet(packet)` to act on each packet passing through. If one of these methods returns `false` the packet *will be not be forwarded*, and the packet will be freed.
-
 
 ## CLI Tools
