@@ -23,21 +23,4 @@ This page contains an overview of the components that are part of SnabbWall with
   - `SouthAndNorth`: Utility base Snabb application which implements a half-duplex (`south` → `north`, `north` → `south`) or full-duplex (`south` ⟷ `north`) passthrough of packets, optionally allowing subclasses to provide methods `:on_southbound_packet(packet)` and/or `:on_northbound_packet(packet)` to act on each packet passing through. If one of these methods returns `false` the packet *will be not be forwarded*, and the packet will be freed.
 
 
-### Scanner
-
-`Scanner` objects are responsible of:
-
-- Identifying traffic flows.
-- Analyzing the contents of packets to determine which application they belong to.
-- Keeping state of identified flows and the detected application for them.
-
-The class is not meant to be instantiated, but as a basis for concrete implementations (like `NdpiScanner`). It provides the `:extract_packet_info(packet)` which can be used to extract fields from the headers of an IPv4 or IPv6 packet typically used to aggregate multiple packets in the same flow (addresses, VLAN tags, etc), and the offset where to find the payload. This is very useful for scanners like `NdpiScanner` which do not implement their own flow classification.
-
-The following methods *must* be implemented by subclasses:
-
-- `:get_flow(packet)`: Given a packet
-- `:flows()`: Creates an iterator over all the flows registered by the scanner. The returned value(s) are expected to follow Lua's `for`-based iteration: `for flow in scanner:flows() do ... end` should work.
-- `:scan_packet(packet, timestamp)`: Scan the contents of a packet.
-- `:protocol_name(protocol_identifier)`:
-
 ## CLI Tools
