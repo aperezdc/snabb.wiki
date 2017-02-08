@@ -14,7 +14,7 @@ This page contains an overview of the components that are part of SnabbWall with
 
 - Traffic analyzer (`apps.wall.L7Spy`, source: [src/apps/wall/l7spy.lua](https://github.com/aperezdc/snabb/blob/snabbwall/src/apps/wall/l7spy.lua)): Snabb application which analyzes traffic using a scanner.
 
-- Firewall (`apps.wall.L7Fw`, source: :question:): TBD.
+- Firewall (`apps.wall.L7Fw`, source: [src/apps/wall/l7fw.lua](https://github.com/aperezdc/snabb/blob/snabbwall/src/apps/wall/l7spy.lua)): Snabb application which acts as a stateful firewall. It shares a `Scanner` with a `L7Spy` instance, which provides the L7 detection, and can act on matched packets rejecting, dropping, or accepting them. Note that the traffic *must* pass through `L7Spy` before `L7Fw` can handle it correctly.
 
 - Utilities (`apps.wall.util`, source: [src/apps/wall/util.lua](https://github.com/aperezdc/snabb/blob/snabbwall/src/apps/wall/util.lua)): Utility code used by different the different components.
 
